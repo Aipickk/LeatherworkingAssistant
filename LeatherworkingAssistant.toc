@@ -1,0 +1,19 @@
+## Interface: 16001
+## Title: Leatherworking Assistant
+## Title-frFR: Assistant Travail du cuir
+## Notes: Shows your next Leatherworking step from 1 to 300 and the materials you still need.
+## Notes-frFR: Affiche ta prochaine étape de Travail du cuir de 1 à 300 et les matériaux qu'il te manque.
+## Author: Aipickk
+## Version: 1.2.0
+## Category: Professions
+## Category-frFR: Métiers
+## IconTexture: Interface\AddOns\LeatherworkingAssistant\Media\Logo
+## SavedVariables: LeatherworkingAssistantDB
+## AddonCompartmentFunc: LeatherworkingAssistant_OnAddonCompartmentClick
+
+Locales\enUS.lua
+Locales\frFR.lua
+Data.lua
+Gear.lua
+Core.lua
+UI.lua

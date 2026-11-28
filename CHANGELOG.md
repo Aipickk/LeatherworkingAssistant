@@ -1,0 +1,45 @@
+# Changelog
+
+## 1.2.0
+
+- "To craft and wear yourself" now hides pieces you already have (worn, in your bags or bank) and slots where you already wear gear of the same or higher level.
+- The list refreshes as soon as you change your equipment.
+
+## 1.1.0
+
+- "Keep for later" note under the materials when later steps reuse what the current step makes, with how many extra to craft or buy.
+- "To craft and wear yourself": up to three pieces you can craft now and wear at your level, chosen for your class, with where to get each pattern.
+- Taller window to fit the new notes.
+
+## 1.0.0
+
+- First release for WoW Forever (interface 16001).
+- Current step, crafts left and materials with bag and bank counts.
+- Recipe source (known, trainer or vendor) and next rank reminder.
+- Two tabs: current step, and shopping list to 300 with a button to hide ready materials.
+- Leather-themed window with skill and material progress bars.
+- English and French.
+
+---
+
+# Journal des modifications
+
+## 1.2.0
+
+- « À fabriquer pour t'équiper » cache maintenant les pièces que tu as déjà (portées, dans tes sacs ou à la banque) et les emplacements où tu portes déjà une pièce de même niveau ou plus.
+- La liste se met à jour dès que tu changes d'équipement.
+
+## 1.1.0
+
+- Note « À garder pour la suite » sous les matériaux quand la route réutilise plus loin ce que l'étape fabrique, avec combien en fabriquer ou en acheter en plus.
+- « À fabriquer pour t'équiper » : jusqu'à trois pièces que tu peux fabriquer maintenant et porter à ton niveau, choisies selon ta classe, avec où trouver chaque patron.
+- Fenêtre plus haute pour accueillir ces notes.
+
+## 1.0.0
+
+- Première version pour WoW Forever (interface 16001).
+- Étape en cours, fabrications restantes et matériaux, avec ce que tu as dans tes sacs et à la banque.
+- Source de la recette (déjà connue, maître ou vendeur) et rappel du prochain rang à apprendre.
+- Deux onglets : l'étape en cours, et la liste de courses jusqu'à 300 avec un bouton pour cacher les matériaux déjà réunis.
+- Fenêtre au thème cuir, avec des barres de progression pour la compétence et les matériaux.
+- Français et anglais.
