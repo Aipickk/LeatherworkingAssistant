@@ -476,7 +476,7 @@ local function RefreshStepPage(skill)
                 local recipe = ns.FindRecipeItem(g.spell, g.item)
                 local text = recipe and ns.RecipeSourceText(recipe, 1)
                 if text then
-                    where = string.format(L["GEAR_PATTERN_AT"], text)
+                    where = string.format(L["GEAR_PATTERN_AT"], (text:gsub("^%u", string.lower)))
                 end
             end
             where = where or L["GEAR_SOURCE_" .. (g.source or "other")]

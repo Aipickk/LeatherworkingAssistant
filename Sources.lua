@@ -4,7 +4,7 @@ local _, ns = ...
 -- short lines telling where to get a recipe item (vendor and zone,
 -- monster, zone and level, quest and zone, container).
 -- Locale keys used: OR, SOLD_BY, DROPPED_BY, FROM_QUEST, IN_OBJECT,
--- DROPS_IN, WORLD_DROP, LEVEL_RANGE, AND_MORE.
+-- DROPS_IN, WORLD_DROP, WORLD_DROP_EX, LEVEL_RANGE, AND_MORE.
 
 ns.SOURCES = ns.SOURCES or {}
 
@@ -70,7 +70,7 @@ function ns.VendorText(vendors, max)
 end
 
 -- "Monster (Zone, level 20-21)" for up to "max" monsters.
-function ns.DropText(source, max)
+function ns.DropText(source, max, noMore)
     local parts = {}
     for _, d in ipairs(source.drops or {}) do
         if #parts < (max or 2) then
@@ -79,7 +79,7 @@ function ns.DropText(source, max)
         end
     end
     local text = table.concat(parts, ns.L["OR"])
-    if (source.dropCount or 0) > #parts then
+    if not noMore and (source.dropCount or 0) > #parts then
         text = text .. string.format(ns.L["AND_MORE"], source.dropCount - #parts)
     end
     return text
@@ -109,7 +109,10 @@ function ns.RecipeSourceText(itemID, max)
     if vendors ~= "" then
         lines[#lines + 1] = string.format(L["SOLD_BY"], vendors)
     end
-    if src.drops then
+    if src.drops and src.world then
+        -- dropped by many monsters: give two examples
+        lines[#lines + 1] = string.format(L["WORLD_DROP_EX"], ns.DropText(src, 2, true))
+    elseif src.drops then
         lines[#lines + 1] = string.format(L["DROPPED_BY"], ns.DropText(src, 2))
     end
     local quest = ns.QuestText(src)
