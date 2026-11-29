@@ -4,7 +4,7 @@
 ## Notes: Shows your next Leatherworking step from 1 to 300 and the materials you still need.
 ## Notes-frFR: Affiche ta prochaine étape de Travail du cuir de 1 à 300 et les matériaux qu'il te manque.
 ## Author: Aipickk
-## Version: 1.4.2
+## Version: 1.4.3
 ## Category: Professions
 ## Category-frFR: Métiers
 ## IconTexture: Interface\AddOns\LeatherworkingAssistant\Media\Logo
