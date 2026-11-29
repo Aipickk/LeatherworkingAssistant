@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.1
+
+- Fix: when you switch profession with the tabs of the profession window, the window now follows: it opens for Leatherworking and closes for any other profession, so the assistants no longer stack on top of each other.
+- Fix: the shopping list no longer says "Nothing left" when the profession is not learned yet.
+
 ## 1.4.0
 
 - Fixed: the recipe icon now shows the crafted item instead of the WoW logo (for example Light Armor Kit).
@@ -37,6 +42,11 @@
 ---
 
 # Journal des modifications
+
+## 1.4.1
+
+- Correction : quand tu changes de métier avec les onglets de la fenêtre de métier, la fenêtre suit maintenant : elle s'ouvre pour le Travail du cuir et se ferme pour tout autre métier, les assistants ne s'empilent plus les uns sur les autres.
+- Correction : la liste de courses n'affiche plus « Plus rien » quand le métier n'est pas encore appris.
 
 ## 1.4.0
 
