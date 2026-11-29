@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.0
+
+- Fixed: the recipe icon now shows the crafted item instead of the WoW logo (for example Light Armor Kit).
+- Where to get each pattern: vendor and zone (for your faction), monster with zone and level, quest, or container. Shown for the patterns of the route and for "Gear to craft and wear".
+- Smart shopping list: it counts the Light Leather, Fine Leather Belts and Cured Heavy Hides the route makes, and tells you how many extra to craft.
+- The window opens by itself next to the Leatherworking window and closes with it (checkbox in Options > AddOns to turn it off).
+- Checked the armor types suggested for each class: no change needed.
+
 ## 1.3.0
 
 - Minimap button: left click opens or closes the window, right click opens the settings, drag it to move it around the minimap.
@@ -29,6 +37,14 @@
 ---
 
 # Journal des modifications
+
+## 1.4.0
+
+- Corrigé : l'icône de la recette montre maintenant l'objet fabriqué au lieu du logo WoW (par exemple le Renfort d'armure léger).
+- Où trouver chaque patron : vendeur et zone (de ta faction), monstre avec sa zone et son niveau, quête ou coffre. Affiché pour les patrons de la route et pour « À fabriquer pour t'équiper ».
+- Liste de courses intelligente : elle compte le Cuir léger, les Ceintures élégantes en cuir et les Peaux lourdes traitées que la route fabrique, et t'indique combien en fabriquer en plus.
+- La fenêtre s'ouvre toute seule à côté de la fenêtre de Travail du cuir et se ferme avec elle (case dans Options > AddOns pour le désactiver).
+- Vérifié les types d'armure proposés pour chaque classe : rien à changer.
 
 ## 1.3.0
 

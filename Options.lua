@@ -5,7 +5,8 @@ local L = ns.L
 -- Minimap button and settings page (Options > AddOns).
 --
 -- Each addon sets, before this file runs or at login:
---   ns.OPTIONS = { logo = path, skipPage = bool, enabled = function() }
+--   ns.OPTIONS = { logo = path, angle = degrees, skipPage = bool, enabled = function(),
+--                  checks = { { localeKey, get, set }, ... } }
 -- and provides ns.ToggleWindow() and ns.db.
 ----------------------------------------------------------------------
 
@@ -208,8 +209,17 @@ local function CreatePage()
         function(v) ns.SetMinimapButtonShown(v) end)
     check:SetPoint("TOPLEFT", open, "BOTTOMLEFT", 0, -14)
 
+    -- Extra options given by the addon: { { localeKey, get, set }, ... }
+    local last, checks = check, { check }
+    for _, opt in ipairs(ns.OPTIONS.checks or {}) do
+        local c = Checkbox(p, L[opt[1]], opt[2], opt[3])
+        c:SetPoint("TOPLEFT", last, "BOTTOMLEFT", 0, -6)
+        last = c
+        checks[#checks + 1] = c
+    end
+
     local help = p:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-    help:SetPoint("TOPLEFT", check, "BOTTOMLEFT", 0, -16)
+    help:SetPoint("TOPLEFT", last, "BOTTOMLEFT", 0, -16)
     help:SetWidth(560)
     help:SetJustifyH("LEFT")
     help:SetText(L["HELP"])
@@ -218,7 +228,11 @@ local function CreatePage()
     author:SetPoint("TOPLEFT", help, "BOTTOMLEFT", 0, -16)
     author:SetText("Aipickk")
 
-    p:SetScript("OnShow", function() check.Refresh() end)
+    p:SetScript("OnShow", function()
+        for _, c in ipairs(checks) do
+            c.Refresh()
+        end
+    end)
 
     category = Settings.RegisterCanvasLayoutCategory(p, L["TITLE"])
     Settings.RegisterAddOnCategory(category)

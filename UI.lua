@@ -11,7 +11,7 @@ local INNER = WIDTH - PAD * 2
 local ROW_HEIGHT = 34
 local WHITE = "Interface\\Buttons\\WHITE8X8"
 local LOGO = "Interface\\AddOns\\LeatherworkingAssistant\\Media\\Logo"
-ns.OPTIONS = { logo = LOGO, angle = 195 }
+ns.OPTIONS = { logo = LOGO, angle = 195, checks = { { "AUTO_OPEN", function() return ns.db.autoOpen end, function(v) ns.db.autoOpen = v end } } }
 local QUESTION = "Interface\\Icons\\INV_Misc_QuestionMark"
 
 -- Leather palette.
@@ -149,18 +149,26 @@ local function MaterialRow(parent, width)
     return row
 end
 
-local function FillMaterialRow(row, itemID, need)
+local function FillMaterialRow(row, itemID, need, kind)
     local have = ns.GetItemCount(itemID)
     row.icon.texture:SetTexture(ns.GetItemIcon(itemID) or QUESTION)
     row.name:SetText(ns.GetItemName(itemID) or L["LOADING"])
+    row.tipKind, row.tipID = "item", itemID
+    row:Show()
+    if kind == "craft" then
+        -- Extra parts to make: "need" already takes the bags into account.
+        row.count:SetText(string.format(L["CRAFT_EXTRA"], need))
+        row.count:SetTextColor(unpack(C.gold))
+        row.bar:SetStatusBarColor(unpack(C.skillBar))
+        row.bar:SetValue(0)
+        return false
+    end
     row.count:SetText(string.format("%d / %d", have, need))
     local done = have >= need
     local color = done and C.green or C.red
     row.count:SetTextColor(unpack(color))
     row.bar:SetStatusBarColor(unpack(done and C.green or C.skillBar))
     row.bar:SetValue(need > 0 and math.min(have / need, 1) or 1)
-    row.tipKind, row.tipID = "item", itemID
-    row:Show()
     return done
 end
 
@@ -405,7 +413,7 @@ local function RefreshStepPage(skill)
 
     local step = ns.STEPS[index]
     ui.stepLabel:SetText(string.format(L["CURRENT_STEP"], step.min, step.max))
-    ui.recipeIcon.texture:SetTexture(ns.GetSpellIcon(step.spell) or QUESTION)
+    ui.recipeIcon.texture:SetTexture((step.product and ns.GetItemIcon(step.product)) or ns.GetSpellIcon(step.spell) or QUESTION)
     ui.recipeName:SetText(ns.GetSpellName(step.spell) or L["LOADING"])
     ui.recipe.tipKind, ui.recipe.tipID = "spell", step.spell
 
@@ -413,9 +421,12 @@ local function RefreshStepPage(skill)
     ui.craftsLeft:SetText(string.format(L["CRAFTS_LEFT"], crafts))
     ui.stepBar:SetValue((math.max(skill, step.min) - step.min) / (step.max - step.min))
 
-    if step.source == "vendor" then
+    if step.source == "known" or (ns.KnowsRecipe and ns.KnowsRecipe(step.spell)) then
+        ui.source:SetText(L["SOURCE_KNOWN"])
+    elseif step.pattern then
         local pattern = ns.GetItemName(step.pattern) or L["LOADING"]
-        ui.source:SetText(string.format(L["SOURCE_VENDOR"], pattern, table.concat(step.npcs, L["OR"])))
+        local where = ns.RecipeSourceText(step.pattern, 3)
+        ui.source:SetText(string.format(L["SOURCE_PATTERN"], pattern) .. (where and ("\n" .. where) or ""))
     elseif step.source == "trainer" then
         ui.source:SetText(L["SOURCE_TRAINER"])
     else
@@ -458,7 +469,17 @@ local function RefreshStepPage(skill)
         for _, g in ipairs(gear) do
             local name = ns.GetItemName(g.item) or L["LOADING"]
             local color = QUALITY_HEX[g.quality] or "ffffffff"
-            local where = g.known and L["GEAR_KNOWN"] or L["GEAR_SOURCE_" .. (g.source or "other")]
+            local where
+            if g.known then
+                where = L["GEAR_KNOWN"]
+            elseif g.source ~= "trainer" then
+                local recipe = ns.FindRecipeItem(g.spell, g.item)
+                local text = recipe and ns.RecipeSourceText(recipe, 1)
+                if text then
+                    where = string.format(L["GEAR_PATTERN_AT"], text)
+                end
+            end
+            where = where or L["GEAR_SOURCE_" .. (g.source or "other")]
             lines[#lines + 1] = string.format(L["GEAR_LINE"], color, name, g.level, where)
         end
         ui.gearNote:ClearAllPoints()
@@ -565,9 +586,13 @@ local function RefreshShopPage(skill)
     local list = skill and ns.ShoppingList(skill) or {}
     local shown, doneCount = 0, 0
 
+    local buyCount = 0
     for _, entry in ipairs(list) do
-        local itemID, need = entry[1], entry[2]
-        local done = ns.GetItemCount(itemID) >= need
+        local itemID, need, kind = entry[1], entry[2], entry[3]
+        local done = kind ~= "craft" and ns.GetItemCount(itemID) >= need
+        if kind ~= "craft" then
+            buyCount = buyCount + 1
+        end
         if done then
             doneCount = doneCount + 1
         end
@@ -579,7 +604,7 @@ local function RefreshShopPage(skill)
                 row:SetPoint("TOPLEFT", 0, -(shown - 1) * ROW_HEIGHT)
                 ui.shopRows[shown] = row
             end
-            FillMaterialRow(row, itemID, need)
+            FillMaterialRow(row, itemID, need, kind)
         end
     end
     for i = shown + 1, #ui.shopRows do
@@ -591,7 +616,7 @@ local function RefreshShopPage(skill)
     elseif #list == 0 then
         ui.shopSummary:SetText(L["DONE"])
     else
-        ui.shopSummary:SetText(string.format(L["SHOP_SUMMARY"], skill, doneCount, #list))
+        ui.shopSummary:SetText(string.format(L["SHOP_SUMMARY"], skill, doneCount, buyCount))
     end
 
     if shown == 0 then
@@ -642,6 +667,27 @@ function ns.ShowWindow(tab)
     ns.db.shown = true
     frame:Show()
     ns.SelectTab(tab or ns.db.tab or "step")
+end
+
+-- Opens the window glued to the right of another frame (the profession
+-- window). Returns true if this call opened it.
+function ns.ShowNextTo(anchor)
+    ns.CreateUI()
+    if frame:IsShown() or not anchor then
+        return false
+    end
+    frame:ClearAllPoints()
+    frame:SetPoint("TOPLEFT", anchor, "TOPRIGHT", 6, 0)
+    frame:Show()
+    ns.SelectTab(ns.db.tab or "step")
+    return true
+end
+
+function ns.HideAutoOpened()
+    if frame then
+        frame:Hide()
+        RestorePosition()
+    end
 end
 
 function ns.HideWindow()

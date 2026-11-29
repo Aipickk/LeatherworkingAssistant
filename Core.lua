@@ -125,27 +125,72 @@ end
 -- Total materials from the current skill to 300, merged by item.
 -- Returns a list sorted by the order items first appear in the route.
 function ns.ShoppingList(skill)
-    local totals, order = {}, {}
+    local list = {}
     local first = ns.FindStepIndex(skill)
     if not first then
-        return order
+        return list
     end
+
+    local needs, order, made = {}, {}, {}
+    local function Add(itemID, count)
+        if count <= 0 then
+            return
+        end
+        if not needs[itemID] then
+            needs[itemID] = 0
+            order[#order + 1] = itemID
+        end
+        needs[itemID] = needs[itemID] + count
+    end
+
     for i = first, #ns.STEPS do
-        local mats = ns.MaterialsLeft(ns.STEPS[i], skill)
+        local step = ns.STEPS[i]
+        local mats, crafts = ns.MaterialsLeft(step, skill)
         for _, mat in ipairs(mats) do
-            local itemID, need = mat[1], mat[2]
-            if need > 0 then
-                if not totals[itemID] then
-                    totals[itemID] = 0
-                    order[#order + 1] = itemID
+            Add(mat[1], mat[2])
+        end
+        if step.product then
+            made[step.product] = (made[step.product] or 0) + crafts
+        end
+    end
+
+    -- Parts the route makes itself: only the missing ones stay on the list.
+    local isPart, toBuy = {}, {}
+    for _, part in ipairs(ns.PARTS or {}) do
+        isPart[part.item] = true
+        local need = (needs[part.item] or 0) - (made[part.item] or 0)
+        if part.buy then
+            toBuy[part.item] = need
+        else
+            local missing = need - ns.GetItemCount(part.item)
+            if missing > 0 then
+                list[#list + 1] = { part.item, missing, "craft" }
+                for _, mat in ipairs(part.mats) do
+                    Add(mat[1], mat[2] * missing)
                 end
-                totals[itemID] = totals[itemID] + need
             end
         end
     end
-    local list = {}
+
+    -- Extra crafts in the order the route first uses each part.
+    local position = {}
+    for i, itemID in ipairs(order) do
+        position[itemID] = i
+    end
+    table.sort(list, function(a, b)
+        return (position[a[1]] or 0) < (position[b[1]] or 0)
+    end)
+
     for _, itemID in ipairs(order) do
-        list[#list + 1] = { itemID, totals[itemID] }
+        if not isPart[itemID] then
+            list[#list + 1] = { itemID, needs[itemID], "buy" }
+        elseif toBuy[itemID] then
+            -- the route's own crafts count: buy only what they do not cover
+            local need = toBuy[itemID]
+            if need > 0 then
+                list[#list + 1] = { itemID, need, "buy" }
+            end
+        end
     end
     return list
 end
@@ -267,6 +312,7 @@ local function KnowsRecipe(spellID)
     end
     return IsSpellKnown and IsSpellKnown(spellID) or false
 end
+ns.KnowsRecipe = KnowsRecipe
 
 -- Up to "count" pieces the player can craft now and wear soon, one per slot.
 -- Pieces the player already has, or slots already filled with gear of the
@@ -325,10 +371,58 @@ function ns.NextRankHint(skill, maxSkill)
 end
 
 ----------------------------------------------------------------------
+-- Opening next to the profession window
+----------------------------------------------------------------------
+
+local function ProfessionFrame()
+    return _G.ProfessionsFrame or _G.TradeSkillFrame
+end
+
+local function IsOurProfessionOpen()
+    if C_TradeSkillUI and C_TradeSkillUI.GetBaseProfessionInfo then
+        local info = C_TradeSkillUI.GetBaseProfessionInfo()
+        if info then
+            if info.professionID == ns.SKILL_LINE or info.skillLineID == ns.SKILL_LINE then
+                return true
+            end
+            local name = ns.GetSpellName(ns.PROFESSION_SPELL)
+            if name and info.professionName == name then
+                return true
+            end
+            return false
+        end
+    end
+    if GetTradeSkillLine then
+        local name = GetTradeSkillLine()
+        return name ~= nil and name == ns.GetSpellName(ns.PROFESSION_SPELL)
+    end
+    return false
+end
+
+local autoOpened = false
+
+local function OnProfessionShown()
+    if not ns.db.autoOpen or not IsOurProfessionOpen() then
+        return
+    end
+    if ns.ShowNextTo then
+        autoOpened = ns.ShowNextTo(ProfessionFrame())
+    end
+end
+
+local function OnProfessionClosed()
+    if autoOpened and ns.HideAutoOpened then
+        ns.HideAutoOpened()
+    end
+    autoOpened = false
+end
+
+----------------------------------------------------------------------
 -- Saved settings
 ----------------------------------------------------------------------
 
 local defaults = {
+    autoOpen = true,
     shown = true,
     tab = "step",
     hideDone = false,
@@ -379,6 +473,14 @@ local function SafeRegister(event)
 end
 
 eventFrame:SetScript("OnEvent", function(_, event, arg1)
+    if event == "TRADE_SKILL_SHOW" then
+        C_Timer.After(0, OnProfessionShown)
+        ns.QueueRefresh()
+        return
+    elseif event == "TRADE_SKILL_CLOSE" then
+        OnProfessionClosed()
+        return
+    end
     if event == "ADDON_LOADED" and arg1 == addonName then
         InitDB()
     elseif event == "PLAYER_LOGIN" then
@@ -400,6 +502,8 @@ SafeRegister("BANKFRAME_OPENED")
 SafeRegister("GET_ITEM_INFO_RECEIVED")
 SafeRegister("TRADE_SKILL_LIST_UPDATE")
 SafeRegister("PLAYER_LEVEL_UP")
+SafeRegister("TRADE_SKILL_SHOW")
+SafeRegister("TRADE_SKILL_CLOSE")
 SafeRegister("PLAYER_EQUIPMENT_CHANGED")
 
 ----------------------------------------------------------------------
