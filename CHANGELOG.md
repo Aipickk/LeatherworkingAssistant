@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0
+
+- Minimap button: left click opens or closes the window, right click opens the settings, drag it to move it around the minimap.
+- New settings page in the game menu: Options > AddOns > Leatherworking Assistant, with a button to open the window and the list of commands.
+- Option to hide the minimap button, and new command `/lwa minimap`.
+
 ## 1.2.0
 
 - "To craft and wear yourself" now hides pieces you already have (worn, in your bags or bank) and slots where you already wear gear of the same or higher level.
@@ -23,6 +29,12 @@
 ---
 
 # Journal des modifications
+
+## 1.3.0
+
+- Bouton autour de la minicarte : clic gauche pour ouvrir ou fermer la fenêtre, clic droit pour les réglages, glisser pour le déplacer.
+- Nouvelle page de réglages dans le menu du jeu : Options > AddOns > Assistant Travail du cuir, avec un bouton pour ouvrir la fenêtre et la liste des commandes.
+- Option pour cacher le bouton de la minicarte, et nouvelle commande `/tdc minicarte`.
 
 ## 1.2.0
 

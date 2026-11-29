@@ -11,6 +11,7 @@ local INNER = WIDTH - PAD * 2
 local ROW_HEIGHT = 34
 local WHITE = "Interface\\Buttons\\WHITE8X8"
 local LOGO = "Interface\\AddOns\\LeatherworkingAssistant\\Media\\Logo"
+ns.OPTIONS = { logo = LOGO, angle = 195 }
 local QUESTION = "Interface\\Icons\\INV_Misc_QuestionMark"
 
 -- Leather palette.

@@ -28,6 +28,12 @@ You can also open it from the addon menu next to the minimap. Drag the window to
 - The bank is only counted after you have opened it once in the session.
 - The route follows Wowhead's WoW Forever Leatherworking leveling guide (November 2026). Craft counts are estimates: each craft does not always give a skill point.
 
+## Minimap button and settings
+
+- A button sits around the minimap: left click opens or closes the window, right click opens the settings, and you can drag it around the minimap.
+- Leatherworking Assistant has its own page in the game menu: Options > AddOns > Leatherworking Assistant.
+- To hide or show the minimap button: the checkbox on that page, or `/lwa minimap`.
+
 ---
 
 # Assistant Travail du cuir
@@ -43,3 +49,9 @@ You can also open it from the addon menu next to the minimap. Drag the window to
 - **À fabriquer pour t'équiper** : sous les matériaux, jusqu'à trois pièces que tu peux fabriquer maintenant et porter à ton niveau, une par emplacement, choisies selon ta classe (cuir, mailles, capes, carquois pour les Chasseurs). Les pièces dont tu connais la recette et qui font encore monter ta compétence passent en premier ; sinon, la note dit où trouver le patron (maître, vendeur, butin, quête). Les pièces que tu as déjà, ou les emplacements où tu portes déjà une pièce de même niveau ou plus, sont cachés.
 
 Commandes : `/tdc` (afficher ou cacher), `/tdc courses` (onglet liste de courses), `/tdc reset` (replacer la fenêtre), `/tdc aide`.
+
+## Bouton de la minicarte et réglages
+
+- Un bouton se trouve autour de la minicarte : clic gauche pour ouvrir ou fermer la fenêtre, clic droit pour les réglages, et tu peux le faire glisser autour de la minicarte.
+- Assistant Travail du cuir a sa propre page dans le menu du jeu : Options > AddOns > Assistant Travail du cuir.
+- Pour cacher ou afficher le bouton de la minicarte : la case de cette page, ou `/tdc minicarte`.
