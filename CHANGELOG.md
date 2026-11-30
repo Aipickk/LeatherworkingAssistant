@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.2
+
+- The skill bar text now has a soft shadow instead of a thick outline: cleaner and still readable over the filled bar.
+- The window now sits above the game's unit frames and other buttons, which no longer show through it.
+- Shopping list: the "Hide ready" button is hidden while the profession isn't learned.
+
 ## 1.5.1
 
 - Zone names no longer show the English name in brackets after the French one ("Gangrebois (Felwood)"), and Thunder Bluff is written in French on a French client.
@@ -70,6 +76,12 @@
 ---
 
 # Journal des modifications
+
+## 1.5.2
+
+- Le texte de la barre de compétence a maintenant une ombre légère au lieu d'un contour épais : plus net, toujours lisible sur la barre remplie.
+- La fenêtre passe au-dessus des cadres de personnage du jeu et des autres boutons, qui ne s'affichent plus par-dessus.
+- Liste de courses : le bouton « Masquer réunis » est caché tant que le métier n'est pas appris.
 
 ## 1.5.1
 
