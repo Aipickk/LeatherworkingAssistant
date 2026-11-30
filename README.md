@@ -36,6 +36,10 @@ You can also open it from the addon menu next to the minimap. Drag the window to
 - To hide or show the minimap button: the checkbox on that page, or `/lwa minimap`.
 - The same page has a checkbox to open the window automatically next to the Leatherworking window.
 
+## Fonts
+
+The window uses Cinzel and Inter, under the SIL Open Font License (license files in Media/Fonts).
+
 ---
 
 # Assistant Travail du cuir
@@ -59,3 +63,7 @@ Commandes : `/tdc` (afficher ou cacher), `/tdc courses` (onglet liste de courses
 - Assistant Travail du cuir a sa propre page dans le menu du jeu : Options > AddOns > Assistant Travail du cuir.
 - Pour cacher ou afficher le bouton de la minicarte : la case de cette page, ou `/tdc minicarte`.
 - La même page a une case pour ouvrir la fenêtre automatiquement à côté de la fenêtre de Travail du cuir.
+
+## Polices
+
+La fenêtre utilise Cinzel et Inter, sous licence SIL Open Font License (fichiers de licence dans Media/Fonts).
