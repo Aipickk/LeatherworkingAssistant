@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.4
+
+- French client: the names WoW Forever added since Classic (vendors, trainers, monsters and quests) are now in French too, from Wowhead's French WoW Forever pages.
+
 ## 1.5.3
 
 - French client: the names of vendors, trainers, monsters, quests and containers are now in French ("Trogg ragefeu", "Gardien des moissons"). Names WoW Forever added since Classic stay in English for now.
