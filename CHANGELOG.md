@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.0
+
+- Merchant's Favor: the patterns sold by the Azeroth Commerce Authority and Durotar Supply and Logistics camps now show their price in Merchant's Favor and the reputation they need (Friendly or Honored), with how to earn the Favor.
+
 ## 1.5.4
 
 - French client: the names WoW Forever added since Classic (vendors, trainers, monsters and quests) are now in French too, from Wowhead's French WoW Forever pages.
