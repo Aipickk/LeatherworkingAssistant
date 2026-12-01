@@ -36,6 +36,10 @@ You can also open it from the addon menu next to the minimap. Drag the window to
 - To hide or show the minimap button: the checkbox on that page, or `/lwa minimap`.
 - The same page has a checkbox to open the window automatically next to the Leatherworking window.
 
+## Names in French
+
+On a French client, the names of vendors, trainers, monsters, quests and containers are shown in French. They come from the French World of Warcraft Classic database of pfQuest (github.com/shagu/pfQuest, MIT license). Names that WoW Forever added since Classic stay in English for now.
+
 ## Fonts
 
 The window uses Cinzel and Inter, under the SIL Open Font License (license files in Media/Fonts).
@@ -63,6 +67,10 @@ Commandes : `/tdc` (afficher ou cacher), `/tdc courses` (onglet liste de courses
 - Assistant Travail du cuir a sa propre page dans le menu du jeu : Options > AddOns > Assistant Travail du cuir.
 - Pour cacher ou afficher le bouton de la minicarte : la case de cette page, ou `/tdc minicarte`.
 - La même page a une case pour ouvrir la fenêtre automatiquement à côté de la fenêtre de Travail du cuir.
+
+## Noms en français
+
+Sur un client français, les noms des vendeurs, des maîtres, des monstres, des quêtes et des coffres sont en français. Ils viennent de la base française de World of Warcraft Classic de pfQuest (github.com/shagu/pfQuest, licence MIT). Les noms que WoW Forever a ajoutés depuis Classic restent en anglais pour l'instant.
 
 ## Polices
 
