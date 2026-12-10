@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.1
+
+- Fix: the first time you opened the window after logging in, some of its texts could stay empty until a /reload. The window's fonts now load as soon as you log in, and its texts are written again once the fonts are ready.
+
 ## 1.7.0
 
 - New **Camp** tab: the camp objects of the profession, whether you know each one, where to learn it and its materials: Camp Tent (trainer, skill 20), Tanning Rack (blueprint from Razorclaw the Butcher, Shadowfang Keep, skill 125) and Sewing Machine (blueprint from Vectus, Scholomance, skill 300; its Undeath Engine also drops from Vectus).
