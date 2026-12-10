@@ -291,9 +291,10 @@ local function BuildShell()
 
     -- Tabs
     ui.tabs = {}
-    local tabWidth = (INNER - 6) / 2
-    local labels = { step = L["TAB_STEP"], shop = L["TAB_SHOP"] }
-    for i, key in ipairs({ "step", "shop" }) do
+    local order = { "step", "shop", "camp" }
+    local labels = { step = L["TAB_STEP"], shop = L["TAB_SHOP"], camp = ns.CAMP_TEXT and ns.CAMP_TEXT.TAB or "Camp" }
+    local tabWidth = (INNER - 6 * (#order - 1)) / #order
+    for i, key in ipairs(order) do
         local tab = FlatButton(frame, tabWidth, 26, labels[key])
         tab.key = key
         tab.underline = tab:CreateTexture(nil, "OVERLAY")
@@ -305,14 +306,14 @@ local function BuildShell()
             ns.SelectTab(self.key)
         end)
         ui.tabs[key] = tab
-        if i == 2 then
-            tab:SetPoint("LEFT", ui.tabs.step, "RIGHT", 6, 0)
+        if i > 1 then
+            tab:SetPoint("LEFT", ui.tabs[order[i - 1]], "RIGHT", 6, 0)
         end
     end
 
     -- Pages share the space under the tabs.
     ui.pages = {}
-    for _, key in ipairs({ "step", "shop" }) do
+    for _, key in ipairs(order) do
         local page = CreateFrame("Frame", nil, frame)
         page:SetPoint("TOPLEFT", ui.tabs.step, "BOTTOMLEFT", 0, -10)
         page:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -PAD, PAD)
@@ -658,6 +659,7 @@ function ns.CreateUI()
     BuildShell()
     BuildStepPage()
     BuildShopPage()
+    ns.BuildCampPage(ui.pages.camp, INNER)
     RestorePosition()
 end
 
@@ -773,7 +775,9 @@ function ns.Refresh()
     end
     PlaceTabs(rank ~= nil)
 
-    if ns.db.tab == "shop" then
+    if ns.db.tab == "camp" then
+        ns.RefreshCampPage(skill)
+    elseif ns.db.tab == "shop" then
         RefreshShopPage(skill)
     else
         RefreshStepPage(skill)

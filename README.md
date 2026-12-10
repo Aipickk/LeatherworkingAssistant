@@ -15,6 +15,7 @@
 - Recipe and item names come from the game, so they appear in your client's language. The interface is in English and French.
 - Hover a recipe or a material to see its tooltip.
 - **Merchant's Favor**: the 81 patterns sold by the Azeroth Commerce Authority (Alliance) and Durotar Supply and Logistics (Horde) camps show their price in Merchant's Favor, the reputation they need (Friendly or Honored) and how to earn the Favor (fill Waylaid Crates and hand them in at the camp).
+- **Camp tab**: the camp objects of the profession (Camp Tent (trainer, skill 20), Tanning Rack (blueprint from Razorclaw the Butcher, Shadowfang Keep, skill 125) and Sewing Machine (blueprint from Vectus, Scholomance, skill 300; its Undeath Engine also drops from Vectus)), whether you know each one, and its materials. Below, every reputation your recipes ask for: your standing, how much you still need, and how to gain it (repeatable turn-ins with the items and how many, quests and zones). Recipes sold against a reputation also show how much you still need.
 
 ## Commands
 
@@ -60,6 +61,7 @@ The window uses Cinzel and Inter, under the SIL Open Font License (license files
 - **À garder pour la suite** : quand une étape fabrique quelque chose que la route réutilise plus loin (Cuir léger, Ceinture élégante en cuir, Peau lourde traitée), une note sous les matériaux te dit de le garder, combien il en faudra et combien en fabriquer ou en acheter en plus.
 - **À fabriquer pour t'équiper** : sous les matériaux, jusqu'à trois pièces que tu peux fabriquer maintenant et porter à ton niveau, une par emplacement, choisies selon ta classe (cuir, mailles, capes, carquois pour les Chasseurs). Les pièces dont tu connais la recette et qui font encore monter ta compétence passent en premier ; sinon, la note dit où trouver le patron : le vendeur et sa zone, le monstre avec sa zone et son niveau, ou la quête. Les pièces que tu as déjà, ou les emplacements où tu portes déjà une pièce de même niveau ou plus, sont cachés.
 - **Faveur marchande** : les 81 patrons vendus par les camps de l'Autorité commerciale d'Azeroth (Alliance) et des Transports logistiques Durotar (Horde) indiquent leur prix en Faveurs marchandes, la réputation demandée (Amical ou Honoré) et comment gagner la Faveur (remplir des Caisses égarées et les rapporter au camp).
+- **Onglet Camp** : les objets de camp du métier (Tente du camp (maître, compétence 20), Râtelier de tannage (plan sur Tranchegriffe le Boucher, Donjon d'Ombrecroc, compétence 125) et Machine à coudre (plan sur Vectus, Scholomance, compétence 300 ; son Moteur de la non-mort tombe aussi sur Vectus)), si tu connais chacun, et ses composants. En dessous, chaque réputation que demandent tes recettes : où tu en es, combien il te manque et comment la gagner (objets à rendre en boucle et combien, quêtes et zones). Les recettes vendues contre une réputation indiquent aussi combien il te manque.
 
 Commandes : `/tdc` (afficher ou cacher), `/tdc courses` (onglet liste de courses), `/tdc reset` (replacer la fenêtre), `/tdc aide`.
 

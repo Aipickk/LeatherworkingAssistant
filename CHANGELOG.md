@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.7.0
+
+- New **Camp** tab: the camp objects of the profession, whether you know each one, where to learn it and its materials: Camp Tent (trainer, skill 20), Tanning Rack (blueprint from Razorclaw the Butcher, Shadowfang Keep, skill 125) and Sewing Machine (blueprint from Vectus, Scholomance, skill 300; its Undeath Engine also drops from Vectus).
+- Reputations in the Camp tab: every reputation your recipes ask for, your standing, how much you still need for the highest standing asked, and how to gain it (repeatable turn-ins with the items and how many, quests and zones).
+- Recipes sold against a reputation now show how much reputation you still need, or "reached".
+- The reputation each reputation recipe asks for (Timbermaw Hold, Argent Dawn, Thorium Brotherhood, Zandalar Tribe, Cenarion Circle, Nightclaw Druids, Earthen Ring, Kirin Tor, Barkskin Burrow) is now shown, from Wowhead's WoW Forever database.
+- Shorter tab names (Step, Shopping) so the three tabs fit.
+- Fix: Pattern: Wisdom's Leather Leggings (Merchant's Favor camps) no longer took the place of the Tanning Rack blueprint.
+
 ## 1.6.1
 
 - Merchant's Favor help updated for the 8 December 2026 hotfixes: the new one-time camp quests "You're Hired!" (3 more crates: 25 Favor, 3000 reputation) and "Special Deliveries" (3 Craftsman's Writs: 30 Favor, 4000 reputation), and Craftsman's Writs, now one-time quests worth 175 / 225 / 300 reputation and up to 1g / 2g 50s / 6g (Journeyman / Expert / Artisan; Expert from level 20, Artisan from level 35).
