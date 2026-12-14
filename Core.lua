@@ -539,6 +539,7 @@ local defaults = {
     shown = true,
     tab = "step",
     hideDone = false,
+    showPrices = true,
 }
 
 local function InitDB()

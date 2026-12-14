@@ -11,6 +11,7 @@
 - **Keep for later**: when a step makes something later steps use again (Light Leather, Fine Leather Belt, Cured Heavy Hide), a note under the materials tells you to keep it, how many later steps need, and how many extra to craft or buy.
 - **Gear to craft and wear**: under the materials, up to three pieces you can craft now and wear at your level, one per slot, picked for your class (leather, mail, cloaks, quivers for Hunters). Pieces whose recipe you know and that still give skill points come first; otherwise the note says where to get the pattern: the vendor and zone, the monster with its zone and level, or the quest. Pieces you already have, or slots where you already wear gear of the same or higher level, are hidden.
 - Smart shopping list from your current skill to 300. It counts what the route makes for you (Light Leather, Fine Leather Belt, Cured Heavy Hide): you don't buy what you will craft. When the route needs more of them than it makes, it tells you how many extra to craft and adds their materials. Progress bar per material and a button to hide what you already have.
+- **Auction House prices**: each missing material shows what it costs at the Auction House, with the total for the current step and for the whole shopping list. Prices come from your own Auction House searches, from Gold Rush when it is installed (full scans), or from Auctionator or TSM. The tooltip shows the price of one unit, where it comes from and how old it is. Materials sold by a merchant (threads, dyes, salt, flux, vials, spices...) are left out. Can be turned off in the settings.
 - Opens by itself next to the Leatherworking window, and closes with it. You can turn this off in the settings.
 - Recipe and item names come from the game, so they appear in your client's language. The interface is in English and French.
 - Hover a recipe or a material to see its tooltip.
@@ -21,6 +22,7 @@
 
 - `/lwa` or `/tdc`: show or hide the window
 - `/lwa list` or `/tdc courses`: open the shopping list tab
+- **Prix à l'hôtel des ventes** : chaque composant qui manque affiche son prix à l'hôtel des ventes, avec le total pour l'étape en cours et pour toute la liste de courses. Les prix viennent de tes propres recherches à l'hôtel des ventes, de Gold Rush s'il est installé (relevés complets), ou d'Auctionator ou TSM. L'infobulle montre le prix d'une unité, d'où il vient et de quand il date. Les composants vendus par un marchand (fils, teintures, sel, flux, fioles, épices…) sont laissés de côté. Se désactive dans les réglages.
 - `/lwa reset`: move the window back to its default position
 - `/lwa help` or `/tdc aide`: list the commands
 
